@@ -1,0 +1,102 @@
+name: 'Admin - Exam Management'
+description: |-
+
+  APIs for managing exams (Admin only)
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/admin/exams
+    metadata:
+      groupName: 'Admin - Exam Management'
+      groupDescription: |-
+
+        APIs for managing exams (Admin only)
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create a new exam'
+      description: 'Create a new exam in the system. Only accessible by admin users.'
+      authenticated: true
+      deprecated: false
+      custom: []
+    headers:
+      Authorization: 'Bearer Bearer {YOUR_AUTH_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        name: title
+        description: 'The exam title.'
+        required: true
+        example: 'Mathematics Final Exam'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      date:
+        name: date
+        description: 'The exam date in Y-m-d format.'
+        required: true
+        example: '2024-06-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      title: 'Mathematics Final Exam'
+      date: '2024-06-15'
+    fileParameters: []
+    responses:
+      -
+        status: 201
+        content: |-
+          {
+            "message": "Exam created successfully",
+            "exam": {
+              "id": 1,
+              "title": "Mathematics Final Exam",
+              "date": "2024-06-15T00:00:00.000000Z",
+              "created_at": "2024-01-01T00:00:00.000000Z",
+              "updated_at": "2024-01-01T00:00:00.000000Z"
+            }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 403
+        content: |-
+          {
+            "message": "Forbidden. You do not have the required role."
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "message": "The given data was invalid.",
+            "errors": {
+              "title": ["The title field is required."],
+              "date": ["The date field is required."]
+            }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+    custom: []

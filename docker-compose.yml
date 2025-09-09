@@ -1,0 +1,67 @@
+services:
+  # MySQL Database
+  database:
+    image: mysql:8.0
+    container_name: exam-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: exam_management
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_USER: exam_user
+      MYSQL_PASSWORD: exam_password
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - exam-network
+
+  # Laravel Backend
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: exam-backend
+    restart: unless-stopped
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: database
+      DB_PORT: 3306
+      DB_DATABASE: exam_management
+      DB_USERNAME: exam_user
+      DB_PASSWORD: exam_password
+      APP_ENV: production
+      APP_DEBUG: false
+      APP_KEY: base64:QC4rSD+fFSU6BMxSaz6el10Lf/A94d4ig/wPmyJK1jA
+      APP_URL: http://localhost:8080
+      SCRIBE_AUTH_KEY: test_token_12345
+    volumes:
+      - ./storage:/var/www/html/storage
+      - ./bootstrap/cache:/var/www/html/bootstrap/cache
+    depends_on:
+      - database
+    ports:
+      - "8080:80"
+    networks:
+      - exam-network
+
+  # Vue.js Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: exam-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - exam-network
+
+volumes:
+  db_data:
+
+networks:
+  exam-network:
+    driver: bridge
